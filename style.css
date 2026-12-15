@@ -1,0 +1,309 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Ativa a rolagem suave ao clicar no link */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fundo geral apenas com a cor preta sólida */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f8fafc;
+    background-color: #000000;
+}
+
+/* Primeira tela: imagem de fundo com degradê que termina 100% preto */
+.inicio {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+
+    background-image: 
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, #000000 100%),
+        url("img/fundo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Cartão com efeito de vidro */
+.cartao {
+    background-color: rgba(30, 30, 30, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    width: 90%;
+    max-width: 380px;
+    padding: 32px 24px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.foto-perfil {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #cdcdcd;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 24px;
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.bio {
+    font-size: 14px;
+    color: #dddddd;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.links a {
+    background-color: #bebebe;
+    color: #000000;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.links a:hover {
+    background-color: #151515;
+    color: #ffffff;
+}
+
+/* Texto/seta na parte de baixo da primeira tela */
+.rolar-baixo {
+    position: absolute;
+    bottom: 24px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    animation: pular 2s infinite;
+}
+
+@keyframes pular {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* Segunda seção que aparece ao rolar */
+.segunda-parte {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.segunda-parte h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.habilidades {
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.habilidades span {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Barra de navegação fixa no topo */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000; /* Garante que a barra fique sempre por cima dos cartões */
+
+    /* Mesmo efeito de vidro escuro do cartão */
+    background-color: rgba(10, 10, 10, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Logo na esquerda */
+.logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #464646; /* Destaque sutil no "DEV" */
+}
+
+/* Links do meio */
+.menu {
+    display: flex;
+    gap: 28px;
+}
+
+.menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: #ffffff;
+}
+
+/* Botão de destaque na direita */
+.btn-contato {
+    background-color: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-contato:hover {
+    background-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Dá o desconto da altura da barra fixa */
+}
+
+/* Seção de Projetos */
+.secao-projetos {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.titulo-secao {
+    font-size: 26px;
+    color: #ffffff;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+/* Grade que coloca os cards lado a lado */
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Estilo individual de cada card (mesmo vidro do cartão principal) */
+.card-projeto {
+    background-color: rgba(30, 30, 30, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+/* Efeito sutil ao passar o mouse no card */
+.card-projeto:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.card-projeto h3 {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.card-projeto p {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.tags-projeto {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tags-projeto span {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-projeto {
+    background-color: #bebebe;
+    color: #000000;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-projeto:hover {
+    background-color: #151515;
+    color: #ffffff;
+}
