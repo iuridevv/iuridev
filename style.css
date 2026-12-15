@@ -307,3 +307,41 @@ html {
     background-color: #151515;
     color: #ffffff;
 }
+
+/* Ajustes para telemóvel (ecrãs até 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap; /* Permite que os itens quebrem para uma segunda linha */
+        padding: 12px 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .btn-contato {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    /* Joga os links do menu para a linha de baixo, ocupando 100% da largura */
+    .menu {
+        order: 3; /* Coloca o menu depois do logo (1) e do botão (2) */
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .menu a {
+        font-size: 13px;
+        white-space: nowrap; /* Impede que "Sobre mim" quebre em duas linhas */
+    }
+
+    /* Dá mais espaço no topo da primeira secção para a barra de 2 linhas não cobrir a foto */
+    .inicio {
+        padding-top: 110px;
+    }
+}
